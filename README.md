@@ -77,6 +77,77 @@
 
 ---
 
+## المسار الأهم: تطوير مودات ماينكرافت 1.21.1 وأحدث (NeoForge / Fabric — Java)
+
+عندما تكون المهمة تطوير مود ماينكرافت بإصدار 1.21.1 أو أحدث على محمل NeoForge أو Fabric واللغة الأساسية Java، هذا هو ترتيب المهارات حسب الأولوية:
+
+### 1. المهارة الأساسية (ابدأ بها دائماً)
+
+| المهارة | لماذا |
+|---|---|
+| `minecraft/minecraft-modding` | المهارة الأم لأي كود Java في المود: تسجيلات (registries)، أحداث (events)، شبكة (networking)، datagen، وواجهات المحملات. تدعم 1.21.x بـJava 21 عبر Gradle + ModDevGradle (NeoForge) أو Fabric Loom (Fabric)، و26.x بـJava 25 |
+
+**قبل كتابة أي سطر كود:** تؤكد المهارة نفسها على قراءة `gradle.properties` و`build.gradle` لتحديد المحمل والنسخة الفعلية للمشروع — لا تفترض النسخة من كلام المستخدم وحده.
+
+### 2. مهارات المرافقة حسب طبيعة المهمة
+
+| إذا كانت المهمة تتضمن... | استخدم |
+|---|---|
+| قاعدة كود واحدة تُبنى لـNeoForge وFabric معاً (Architectury) | `minecraft-multiloader` |
+| اختبارات للـمود (JUnit أو GameTests لـNeoForge/Fabric) | `minecraft-testing` |
+| نشر المود على Modrinth/CurseForge أو إعداد GitHub Actions | `minecraft-ci-release` |
+| محتوى data-driven: وصفات، غنائم، إنجازات، tags | `minecraft-datapack` |
+| أوامر مخصصة، scoreboard، NBT، ملفات `.mcfunction` | `minecraft-commands-scripting` |
+| خامات (textures)، موديلات، أصوات، شيدرات للمود | `minecraft-resource-pack` |
+| أبعاد أو biomes أو هياكل عوالم مخصصة | `minecraft-world-generation` |
+| صور المود (شعار، صور Modrinth/CurseForge) | `minecraft-imagegen` (يحتاج أداة توليد صور) |
+
+### 3. المهارات المنهجية المرافقة (من `superpowers/`)
+
+المود مشروع برمجي كامل، فاقرن مهارة المحتوى بهذه المنهجية:
+
+**سير العمل الموصى به لمهمة مود:**
+1. `brainstorming` — استخراج المتطلبات: أي محمل؟ أي نسخة؟ ماذا يفعل المود بالضبط؟
+2. `writing-plans` — خطة تنفيذ مفصلة (ملفات، تسجيلات، أحداث، اختبارات)
+3. `minecraft-modding` + `test-driven-development` — الكود نفسه باختبار أولاً
+4. `minecraft-testing` — اختبارات JUnit/GameTests عند الحاجة للتحقق داخل اللعبة
+5. `verification-before-completion` — التحقق بالأدلة (بناء ناجح، اختبارات خضراء، مدقق المجلد `scripts/`)
+6. `requesting-code-review` ثم `finishing-a-development-branch` — مراجعة ثم إنهاء صحيح للفرع
+7. `minecraft-ci-release` — عند النشر
+
+**عند ظهور خطأ في المود** (crash أو سلوك غريب): `systematic-debugging` أولاً قبل أي محاولة إصلاح، ومهارة `minecraft-modding` توفر أوامر البناء والتشغيل والاختبار وأنماط الكود الصحيحة لكل محمل تفيد في تحديد مصدر المشكلة.
+
+---
+
+## المسار الأهم: تطوير تطبيقات APK (أندرويد)
+
+لا توجد في هذا المستودع مهارة مخصصة لأندرويد (Gradle/Android SDK/Kotlin) — القيمة هنا من **المهارات المنهجية العامة** التي تضبط جودة تطوير التطبيق من الفكرة حتى الإصدار:
+
+### سير العمل الموصى به لمهمة تطبيق APK
+
+| المرحلة | المهارة | الفائدة لتطبيق أندرويد |
+|---|---|---|
+| تحليل الفكرة | `brainstorming` | استخراج الشاشات، تدفق المستخدم (user flow)، والصلاحيات المطلوبة قبل البدء |
+| التخطيط | `writing-plans` | خطة مفصلة: الشاشات، طبقة البيانات (Room)، الشبكة (Retrofit)، والواجهة (Compose/XML) |
+| التنفيذ | `executing-plans` أو `subagent-driven-development` | تنفيذ مهمة مهمة مع اختبار ومراجعة لكل مهمة |
+| الكود | `test-driven-development` | اختبارات JUnit للـViewModel والـrepository قبل التنفيذ |
+| الأخطاء | `systematic-debugging` | تتبع جذور الأعطال (crash أو ANR) بدل التخمين |
+| قبل التسليم | `verification-before-completion` | التحقق: هل يُبنى الـAPK فعلاً؟ هل الاختبارات تمر؟ |
+| المراجعة | `requesting-code-review` ← `receiving-code-review` | مراجعة الكود قبل دمج الفرع |
+| إنهاء الفرع | `finishing-a-development-branch` | دمج أو حفظ الفرع بشكل صحيح |
+
+### مهارات مساندة حسب الحالة
+
+| الحالة | المهارة |
+|---|---|
+| تعديلات خطرة أو تجربة مكتبة جديدة (refactor كبير) | `using-git-worktrees` — عزل العمل بعيداً عن الفرع الأساسي |
+| وحدات مستقلة تعمل بالتوازي (واجهة + بيانات + شبكة) | `dispatching-parallel-agents` |
+| التطبيق يحوي كود native بـC++ (NDK/JNI) وتريد قياس أدائه | `google-benchmark` |
+
+**القاعدة العامة:** مهام تطوير المود ← ابدأ بـ`minecraft-modding` + مهارة محتوى ماينكرافت حسب الحاجة؛ مهام تطوير التطبيق ← ابدأ بسلسلة `superpowers` المنهجية أعلاه. وفي الحالتين: `using-superpowers` هي البوابة التي تحدد أي مهارة تنطبق قبل أي رد.
+
+---
+
 ## ملاحظات
 
 - كل مجموعة تحتفظ بملف `LICENSE` خاص بها (MIT للمجموعتين الأوليين والثانية، Apache 2.0 للثالثة) — احترم شروطها عند إعادة النشر.
